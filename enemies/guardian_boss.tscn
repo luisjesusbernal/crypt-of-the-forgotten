@@ -1,0 +1,251 @@
+[gd_scene format=3 uid="uid://c50vwn6wq6ik4"]
+
+[ext_resource type="Script" uid="uid://yto41u7tl8v6" path="res://enemies/guardian_boss.gd" id="1_yhifs"]
+[ext_resource type="Texture2D" uid="uid://v0dpbws2pome" path="res://icon.svg" id="2_xetf2"]
+[ext_resource type="Texture2D" uid="uid://y48xtv7e4tsg" path="res://assets/guardian/attack_guardian.png" id="3_kthho"]
+[ext_resource type="Texture2D" uid="uid://dk5w3moyuvhwk" path="res://assets/guardian/death_guardian.png" id="4_kthho"]
+[ext_resource type="Texture2D" uid="uid://6y8ybjj7qptk" path="res://assets/guardian/hurt_guardian.png" id="5_kln3i"]
+[ext_resource type="Texture2D" uid="uid://dg0tq53gowvmq" path="res://assets/guardian/idle_guardian.png" id="6_xsceg"]
+[ext_resource type="Texture2D" uid="uid://c6tlmd6s8j878" path="res://assets/guardian/walk_guardian.png" id="7_j4hhl"]
+[ext_resource type="AudioStream" uid="uid://bulrmxe3kf5s0" path="res://assets/audio/sfx/skeleton-sword-slash.mp3" id="8_y671r"]
+[ext_resource type="AudioStream" uid="uid://dhvk7uwy02nyk" path="res://assets/audio/sfx/bone hit.mp3" id="9_cyl7o"]
+[ext_resource type="AudioStream" uid="uid://ckteb36gddktv" path="res://assets/audio/sfx/bones collapse.mp3" id="10_bwvbh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we2th"]
+size = Vector2(42, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxrq4"]
+size = Vector2(60, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v7mv"]
+atlas = ExtResource("3_kthho")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovplk"]
+atlas = ExtResource("3_kthho")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quiub"]
+atlas = ExtResource("3_kthho")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrqvp"]
+atlas = ExtResource("3_kthho")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kln3i"]
+atlas = ExtResource("4_kthho")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xsceg"]
+atlas = ExtResource("4_kthho")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4hhl"]
+atlas = ExtResource("4_kthho")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5iv3t"]
+atlas = ExtResource("4_kthho")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2q42"]
+atlas = ExtResource("5_kln3i")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3a1w"]
+atlas = ExtResource("5_kln3i")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji08t"]
+atlas = ExtResource("5_kln3i")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5obii"]
+atlas = ExtResource("5_kln3i")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3md02"]
+atlas = ExtResource("6_xsceg")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw4bq"]
+atlas = ExtResource("6_xsceg")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txec0"]
+atlas = ExtResource("6_xsceg")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgwuh"]
+atlas = ExtResource("6_xsceg")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybghk"]
+atlas = ExtResource("7_j4hhl")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwdoy"]
+atlas = ExtResource("7_j4hhl")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eaert"]
+atlas = ExtResource("7_j4hhl")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66w05"]
+atlas = ExtResource("7_j4hhl")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i88kt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v7mv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovplk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quiub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrqvp")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kln3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xsceg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4hhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5iv3t")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2q42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3a1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji08t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5obii")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3md02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw4bq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txec0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgwuh")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybghk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwdoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eaert")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66w05")
+}],
+"loop": 0,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[node name="GuardianBoss" type="CharacterBody2D" unique_id=868195546 groups=["enemy"]]
+scale = Vector2(1.7, 1.7)
+script = ExtResource("1_yhifs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=252317389]
+shape = SubResource("RectangleShape2D_we2th")
+
+[node name="PlaceholderVisual" type="Sprite2D" parent="." unique_id=974835620]
+visible = false
+modulate = Color(0.9444067, 0.6624789, 0.15236312, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_xetf2")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=840797882]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=2091544787]
+shape = SubResource("RectangleShape2D_lxrq4")
+disabled = true
+
+[node name="DamageCooldown" type="Timer" parent="." unique_id=591566034]
+wait_time = 0.8
+one_shot = true
+
+[node name="SkeletonVisual" type="AnimatedSprite2D" parent="." unique_id=1414145780]
+modulate = Color(1, 0.48, 0.38, 1)
+position = Vector2(-4, -8)
+scale = Vector2(0.16, 0.16)
+sprite_frames = SubResource("SpriteFrames_i88kt")
+animation = &"death"
+autoplay = "idle"
+frame = 3
+frame_progress = 1.0
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=1100603219]
+stream = ExtResource("8_y671r")
+volume_db = -4.0
+
+[node name="HurtSFX" type="AudioStreamPlayer" parent="." unique_id=452269225]
+stream = ExtResource("9_cyl7o")
+volume_db = -4.0
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=87901895]
+stream = ExtResource("10_bwvbh")
+volume_db = -4.0
+
+[node name="BossName" type="Label" parent="." unique_id=1678037253]
+offset_left = -55.0
+offset_top = -82.0
+offset_right = 55.0
+offset_bottom = -62.0
+text = "GUARDIAN"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="." unique_id=1504018059]
+offset_left = -80.0
+offset_top = -60.0
+offset_right = 80.0
+offset_bottom = -46.0
+max_value = 30.0
+value = 30.0
+show_percentage = false
+
+[connection signal="animation_finished" from="SkeletonVisual" to="." method="_on_skeleton_visual_animation_finished"]
+[connection signal="frame_changed" from="SkeletonVisual" to="." method="_on_skeleton_visual_frame_changed"]

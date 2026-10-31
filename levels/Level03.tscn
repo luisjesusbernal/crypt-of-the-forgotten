@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://ground/ground_segment.tscn" id="3_ground"]
+[ext_resource type="PackedScene" path="res://death_zone.tscn" id="4_death"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/crypt_background.png" id="5_bg"]
+[ext_resource type="PackedScene" path="res://platforms/platform.tscn" id="6_platform"]
+[ext_resource type="PackedScene" path="res://enemies/skeleton.tscn" id="7_skel"]
+[ext_resource type="PackedScene" path="res://enemies/skeleton_mage.tscn" id="8_mage"]
+[ext_resource type="PackedScene" path="res://enemies/skeleton_heavy.tscn" id="9_heavy"]
+[ext_resource type="PackedScene" path="res://hazards/FireSpinner.tscn" id="10_spin"]
+[ext_resource type="PackedScene" path="res://hazards/SurfaceSpike.tscn" id="11_spike"]
+[ext_resource type="PackedScene" path="res://interactables/Altar.tscn" id="12_altar"]
+[ext_resource type="PackedScene" path="res://interactables/ExitDoor.tscn" id="13_door"]
+[ext_resource type="PackedScene" path="res://decorations/Torch.tscn" id="14_torch"]
+[ext_resource type="PackedScene" path="res://assets/audio/LevelMusic.tscn" id="15_musicnode"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Level01.mp3" id="16_music"]
+
+[sub_resource type="RectangleShape2D" id="BoundaryShape"]
+size = Vector2(40, 648)
+
+[node name="Level03" type="Node2D"]
+
+[node name="LevelMusic" parent="." instance=ExtResource("15_musicnode")]
+music = ExtResource("16_music")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(150, 450)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="Background1" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background2" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(1728, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background3" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(2880, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background4" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(4032, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background5" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(5184, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background6" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(6336, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="GroundSegment1" parent="." instance=ExtResource("3_ground")]
+position = Vector2(576, 571)
+width = 1152.0
+
+[node name="GroundSegment2" parent="." instance=ExtResource("3_ground")]
+position = Vector2(1728, 571)
+width = 1152.0
+
+[node name="GroundSegment3" parent="." instance=ExtResource("3_ground")]
+position = Vector2(2880, 571)
+width = 1152.0
+
+[node name="GroundSegment4" parent="." instance=ExtResource("3_ground")]
+position = Vector2(4032, 571)
+width = 1152.0
+
+[node name="GroundSegment5" parent="." instance=ExtResource("3_ground")]
+position = Vector2(5184, 571)
+width = 1152.0
+
+[node name="GroundSegment6" parent="." instance=ExtResource("3_ground")]
+position = Vector2(6336, 571)
+width = 1152.0
+
+[node name="DeathZone" parent="." instance=ExtResource("4_death")]
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(-20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(6932, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="Torch1" parent="." instance=ExtResource("14_torch")]
+position = Vector2(311, 275)
+
+[node name="Torch2" parent="." instance=ExtResource("14_torch")]
+position = Vector2(1463, 275)
+
+[node name="Torch3" parent="." instance=ExtResource("14_torch")]
+position = Vector2(2615, 275)
+
+[node name="Torch4" parent="." instance=ExtResource("14_torch")]
+position = Vector2(3767, 275)
+
+[node name="Torch5" parent="." instance=ExtResource("14_torch")]
+position = Vector2(4919, 275)
+
+[node name="Torch6" parent="." instance=ExtResource("14_torch")]
+position = Vector2(6071, 275)
+
+[node name="Platform1" parent="." instance=ExtResource("6_platform")]
+position = Vector2(1050, 415)
+width = 260.0
+
+[node name="Platform2" parent="." instance=ExtResource("6_platform")]
+position = Vector2(1700, 340)
+width = 240.0
+
+[node name="Platform3" parent="." instance=ExtResource("6_platform")]
+position = Vector2(2350, 430)
+width = 300.0
+
+[node name="Platform4" parent="." instance=ExtResource("6_platform")]
+position = Vector2(3150, 350)
+width = 250.0
+
+[node name="Platform5" parent="." instance=ExtResource("6_platform")]
+position = Vector2(4050, 420)
+width = 280.0
+
+[node name="Platform6" parent="." instance=ExtResource("6_platform")]
+position = Vector2(4920, 345)
+width = 220.0
+
+[node name="Platform7" parent="." instance=ExtResource("6_platform")]
+position = Vector2(5900, 410)
+width = 300.0
+
+[node name="SkeletonHeavy1" parent="." instance=ExtResource("9_heavy")]
+position = Vector2(780, 486)
+
+[node name="Skeleton1" parent="." instance=ExtResource("7_skel")]
+position = Vector2(1450, 496)
+
+[node name="SkeletonMage1" parent="." instance=ExtResource("8_mage")]
+position = Vector2(1900, 496)
+
+[node name="SkeletonHeavy2" parent="." instance=ExtResource("9_heavy")]
+position = Vector2(2700, 486)
+
+[node name="Skeleton2" parent="." instance=ExtResource("7_skel")]
+position = Vector2(3400, 496)
+
+[node name="SkeletonMage2" parent="." instance=ExtResource("8_mage")]
+position = Vector2(3950, 496)
+
+[node name="SkeletonHeavy3" parent="." instance=ExtResource("9_heavy")]
+position = Vector2(4700, 486)
+
+[node name="SkeletonMage3" parent="." instance=ExtResource("8_mage")]
+position = Vector2(5450, 496)
+
+[node name="Skeleton3" parent="." instance=ExtResource("7_skel")]
+position = Vector2(6100, 496)
+
+[node name="FireSpinner1" parent="." instance=ExtResource("10_spin")]
+position = Vector2(1320, 435)
+rotation_speed = 135.0
+
+[node name="FireSpinner2" parent="." instance=ExtResource("10_spin")]
+position = Vector2(2380, 260)
+rotation_speed = -130.0
+
+[node name="FireSpinner3" parent="." instance=ExtResource("10_spin")]
+position = Vector2(3620, 435)
+rotation_speed = 150.0
+
+[node name="FireSpinner4" parent="." instance=ExtResource("10_spin")]
+position = Vector2(5000, 435)
+rotation_speed = -145.0
+
+[node name="FireSpinner5" parent="." instance=ExtResource("10_spin")]
+position = Vector2(6200, 300)
+rotation_speed = 130.0
+
+[node name="SurfaceSpikes1" parent="." instance=ExtResource("11_spike")]
+position = Vector2(600, 529)
+
+[node name="SurfaceSpikes2" parent="." instance=ExtResource("11_spike")]
+position = Vector2(2200, 529)
+
+[node name="SurfaceSpikes3" parent="." instance=ExtResource("11_spike")]
+position = Vector2(3300, 529)
+
+[node name="SurfaceSpikes4" parent="." instance=ExtResource("11_spike")]
+position = Vector2(4400, 529)
+
+[node name="SurfaceSpikes5" parent="." instance=ExtResource("11_spike")]
+position = Vector2(5650, 529)
+
+[node name="Altar" parent="." instance=ExtResource("12_altar")]
+position = Vector2(4100, 345)
+altar_id = "level3_altar_1"
+
+[node name="ExitDoor" parent="." instance=ExtResource("13_door")]
+position = Vector2(6730, 444)
+next_scene = "res://levels/Level04.tscn"
+

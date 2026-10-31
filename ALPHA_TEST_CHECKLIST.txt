@@ -1,0 +1,66 @@
+CRYPT OF THE FORGOTTEN - QUICK ALPHA TEST CHECKLIST
+====================================================
+
+OPEN THIS FOLDER AS A SEPARATE GODOT PROJECT.
+Do not replace your original project yet.
+
+FIRST IMPORT
+------------
+Godot may spend a moment reimporting assets because the generated .godot cache was intentionally not included.
+
+TEST 1 - START FLOW
+-------------------
+[ ] F5 opens Main Menu.
+[ ] NEW GAME opens the Intro.
+[ ] Intro can advance/skip and loads Level 1.
+
+TEST 2 - LEVEL 1 -> LEVEL 2
+---------------------------
+[ ] Complete/cheat-walk to the Level 1 exit.
+[ ] Door opens and Level 2 loads.
+[ ] Player/HUD/music are present.
+
+TEST 3 - SKELETON MAGE (LEVEL 2)
+--------------------------------
+[ ] Blue Mage is visually distinguishable.
+[ ] Mage approaches from far away but tries not to stand directly on the Player.
+[ ] Mage attack animation fires a purple/blue fireball.
+[ ] Projectile damages Player and disappears on collision.
+[ ] Mage can take sword/fireball damage and die.
+
+TEST 4 - HEAVY SKELETON (LEVEL 3)
+---------------------------------
+[ ] Heavy is visibly larger/reddish.
+[ ] Heavy moves slower than normal Skeleton.
+[ ] Heavy survives more hits (8 HP).
+[ ] Heavy melee hit removes 2 hearts when Player has enough health.
+
+TEST 5 - FLOW THROUGH LEVELS
+----------------------------
+[ ] Level 2 door -> Level 3.
+[ ] Level 3 door -> Level 4.
+[ ] Level 4 door -> Level 5.
+[ ] Level 5 door -> Boss Arena.
+[ ] Altars heal/save and blessings still work.
+[ ] Blessing bonuses remain after changing levels.
+
+TEST 6 - GUARDIAN BOSS
+----------------------
+[ ] Boss appears large and red/orange.
+[ ] Boss health bar is visible.
+[ ] Boss can use melee attack.
+[ ] Boss can fire spread projectiles.
+[ ] At half health the fight becomes faster and spread increases.
+[ ] Boss dies after enough damage.
+[ ] Ending scene loads automatically.
+
+TEST 7 - ENDING
+---------------
+[ ] Ending image/text appears.
+[ ] RETURN TO MAIN MENU works.
+[ ] Starting NEW GAME again resets upgrades/checkpoints.
+
+IF SOMETHING FAILS
+------------------
+Take a screenshot of the Godot error panel AND copy the exact red error text.
+Because this is a separate folder, your original working project remains safe.

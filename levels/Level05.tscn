@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://blryip4e07bcw"]
+
+[ext_resource type="PackedScene" uid="uid://blb70euch7ivd" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://cpb4l7nc5t0t8" path="res://hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" uid="uid://br6nufr6m1sg8" path="res://ground/ground_segment.tscn" id="3_ground"]
+[ext_resource type="PackedScene" uid="uid://cfr715pbujqcd" path="res://death_zone.tscn" id="4_death"]
+[ext_resource type="Texture2D" uid="uid://fr8iibisduji" path="res://assets/backgrounds/crypt_background.png" id="5_bg"]
+[ext_resource type="PackedScene" uid="uid://cfelltl6gy3ym" path="res://platforms/platform.tscn" id="6_platform"]
+[ext_resource type="PackedScene" uid="uid://cpono5gvin0yd" path="res://enemies/skeleton.tscn" id="7_skel"]
+[ext_resource type="PackedScene" path="res://enemies/skeleton_mage.tscn" id="8_mage"]
+[ext_resource type="PackedScene" path="res://enemies/skeleton_heavy.tscn" id="9_heavy"]
+[ext_resource type="PackedScene" uid="uid://clwaaqwx82vjb" path="res://hazards/FireSpinner.tscn" id="10_spin"]
+[ext_resource type="PackedScene" uid="uid://tbajsp711fib" path="res://hazards/SurfaceSpike.tscn" id="11_spike"]
+[ext_resource type="PackedScene" uid="uid://dna3ufug33ypu" path="res://interactables/Altar.tscn" id="12_altar"]
+[ext_resource type="PackedScene" uid="uid://crim5buiqxy0" path="res://interactables/ExitDoor.tscn" id="13_door"]
+[ext_resource type="PackedScene" uid="uid://bu6eibc777d8d" path="res://decorations/Torch.tscn" id="14_torch"]
+[ext_resource type="PackedScene" uid="uid://yxppdmx8di30" path="res://assets/audio/LevelMusic.tscn" id="15_musicnode"]
+[ext_resource type="AudioStream" uid="uid://bxbajx8jvut01" path="res://assets/audio/music/Level01.mp3" id="16_music"]
+
+[sub_resource type="RectangleShape2D" id="BoundaryShape"]
+size = Vector2(40, 648)
+
+[node name="Level05" type="Node2D" unique_id=373075414]
+
+[node name="LevelMusic" parent="." unique_id=1936621136 instance=ExtResource("15_musicnode")]
+music = ExtResource("16_music")
+
+[node name="Player" parent="." unique_id=13684862 instance=ExtResource("1_player")]
+position = Vector2(150, 450)
+
+[node name="HUD" parent="." unique_id=1394542131 instance=ExtResource("2_hud")]
+
+[node name="Background1" type="Sprite2D" parent="." unique_id=1737429656]
+z_index = -10
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=2032838256]
+z_index = -10
+texture_filter = 1
+position = Vector2(1728, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=1634771723]
+z_index = -10
+texture_filter = 1
+position = Vector2(2880, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background4" type="Sprite2D" parent="." unique_id=724188239]
+z_index = -10
+texture_filter = 1
+position = Vector2(4032, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background5" type="Sprite2D" parent="." unique_id=1127580504]
+z_index = -10
+texture_filter = 1
+position = Vector2(5184, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background6" type="Sprite2D" parent="." unique_id=96637938]
+z_index = -10
+texture_filter = 1
+position = Vector2(6336, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="GroundSegment1" parent="." unique_id=1212942814 instance=ExtResource("3_ground")]
+position = Vector2(576, 571)
+width = 1152.0
+
+[node name="GroundSegment2" parent="." unique_id=1155272121 instance=ExtResource("3_ground")]
+position = Vector2(1728, 571)
+width = 1152.0
+
+[node name="GroundSegment3" parent="." unique_id=1545676724 instance=ExtResource("3_ground")]
+position = Vector2(2880, 571)
+width = 1152.0
+
+[node name="GroundSegment4" parent="." unique_id=892818886 instance=ExtResource("3_ground")]
+position = Vector2(4032, 571)
+width = 1152.0
+
+[node name="GroundSegment5" parent="." unique_id=2082606078 instance=ExtResource("3_ground")]
+position = Vector2(5184, 571)
+width = 1152.0
+
+[node name="GroundSegment6" parent="." unique_id=1998720683 instance=ExtResource("3_ground")]
+position = Vector2(6336, 571)
+width = 1152.0
+
+[node name="DeathZone" parent="." unique_id=1366558930 instance=ExtResource("4_death")]
+
+[node name="LeftBoundary" type="StaticBody2D" parent="." unique_id=437183681]
+position = Vector2(-20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary" unique_id=2022794771]
+shape = SubResource("BoundaryShape")
+
+[node name="RightBoundary" type="StaticBody2D" parent="." unique_id=809550424]
+position = Vector2(6932, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary" unique_id=1850683894]
+shape = SubResource("BoundaryShape")
+
+[node name="Torch1" parent="." unique_id=817352885 instance=ExtResource("14_torch")]
+position = Vector2(311, 275)
+
+[node name="Torch2" parent="." unique_id=2042974352 instance=ExtResource("14_torch")]
+position = Vector2(1463, 275)
+
+[node name="Torch3" parent="." unique_id=193012070 instance=ExtResource("14_torch")]
+position = Vector2(2615, 275)
+
+[node name="Torch4" parent="." unique_id=1238346571 instance=ExtResource("14_torch")]
+position = Vector2(3767, 275)
+
+[node name="Torch5" parent="." unique_id=1755967157 instance=ExtResource("14_torch")]
+position = Vector2(4919, 275)
+
+[node name="Torch6" parent="." unique_id=1656551493 instance=ExtResource("14_torch")]
+position = Vector2(6071, 275)
+
+[node name="Platform1" parent="." unique_id=192498361 instance=ExtResource("6_platform")]
+position = Vector2(900, 400)
+width = 260.0
+
+[node name="Platform2" parent="." unique_id=1693520072 instance=ExtResource("6_platform")]
+position = Vector2(1550, 325)
+width = 240.0
+
+[node name="Platform3" parent="." unique_id=442484340 instance=ExtResource("6_platform")]
+position = Vector2(2250, 405)
+width = 260.0
+
+[node name="Platform4" parent="." unique_id=291838445 instance=ExtResource("6_platform")]
+position = Vector2(2950, 330)
+width = 260.0
+
+[node name="Platform5" parent="." unique_id=121483933 instance=ExtResource("6_platform")]
+position = Vector2(3750, 410)
+
+[node name="Platform6" parent="." unique_id=234398336 instance=ExtResource("6_platform")]
+position = Vector2(4550, 330)
+width = 240.0
+
+[node name="Platform7" parent="." unique_id=46513470 instance=ExtResource("6_platform")]
+position = Vector2(5350, 405)
+width = 260.0
+
+[node name="Platform8" parent="." unique_id=956957571 instance=ExtResource("6_platform")]
+position = Vector2(6200, 330)
+width = 260.0
+
+[node name="SkeletonHeavy1" parent="." unique_id=2121142767 instance=ExtResource("9_heavy")]
+position = Vector2(700, 486)
+
+[node name="SkeletonMage1" parent="." unique_id=2065587601 instance=ExtResource("8_mage")]
+position = Vector2(1200, 496)
+
+[node name="SkeletonHeavy2" parent="." unique_id=735226999 instance=ExtResource("9_heavy")]
+position = Vector2(1900, 486)
+
+[node name="SkeletonMage2" parent="." unique_id=1223586604 instance=ExtResource("8_mage")]
+position = Vector2(2500, 496)
+
+[node name="Skeleton1" parent="." unique_id=12715156 instance=ExtResource("7_skel")]
+position = Vector2(3050, 496)
+
+[node name="SkeletonHeavy3" parent="." unique_id=973549841 instance=ExtResource("9_heavy")]
+position = Vector2(3700, 486)
+
+[node name="SkeletonMage3" parent="." unique_id=466408787 instance=ExtResource("8_mage")]
+position = Vector2(4300, 496)
+
+[node name="SkeletonHeavy4" parent="." unique_id=335314487 instance=ExtResource("9_heavy")]
+position = Vector2(4950, 486)
+
+[node name="SkeletonMage4" parent="." unique_id=1982252972 instance=ExtResource("8_mage")]
+position = Vector2(5500, 496)
+
+[node name="SkeletonHeavy5" parent="." unique_id=1819962447 instance=ExtResource("9_heavy")]
+position = Vector2(6150, 486)
+
+[node name="FireSpinner1" parent="." unique_id=952433336 instance=ExtResource("10_spin")]
+position = Vector2(1050, 438)
+rotation_speed = 175.0
+
+[node name="FireSpinner2" parent="." unique_id=996568127 instance=ExtResource("10_spin")]
+position = Vector2(1750, 250)
+rotation_speed = -165.0
+
+[node name="FireSpinner3" parent="." unique_id=727272350 instance=ExtResource("10_spin")]
+position = Vector2(2600, 438)
+rotation_speed = 170.0
+
+[node name="FireSpinner4" parent="." unique_id=775889350 instance=ExtResource("10_spin")]
+position = Vector2(3450, 250)
+rotation_speed = -175.0
+
+[node name="FireSpinner5" parent="." unique_id=1386412602 instance=ExtResource("10_spin")]
+position = Vector2(4300, 438)
+rotation_speed = 180.0
+
+[node name="FireSpinner6" parent="." unique_id=1686514256 instance=ExtResource("10_spin")]
+position = Vector2(5200, 250)
+rotation_speed = -170.0
+
+[node name="FireSpinner7" parent="." unique_id=1848012314 instance=ExtResource("10_spin")]
+position = Vector2(6100, 438)
+rotation_speed = 180.0
+
+[node name="SurfaceSpikes1" parent="." unique_id=1583899888 instance=ExtResource("11_spike")]
+position = Vector2(500, 529)
+
+[node name="SurfaceSpikes2" parent="." unique_id=76112799 instance=ExtResource("11_spike")]
+position = Vector2(1400, 529)
+
+[node name="SurfaceSpikes3" parent="." unique_id=297279497 instance=ExtResource("11_spike")]
+position = Vector2(2350, 529)
+
+[node name="SurfaceSpikes4" parent="." unique_id=1485156293 instance=ExtResource("11_spike")]
+position = Vector2(3250, 529)
+
+[node name="SurfaceSpikes5" parent="." unique_id=1866204756 instance=ExtResource("11_spike")]
+position = Vector2(4150, 529)
+
+[node name="SurfaceSpikes6" parent="." unique_id=168240517 instance=ExtResource("11_spike")]
+position = Vector2(5050, 529)
+
+[node name="SurfaceSpikes7" parent="." unique_id=161040417 instance=ExtResource("11_spike")]
+position = Vector2(5950, 529)
+
+[node name="Altar" parent="." unique_id=517035366 instance=ExtResource("12_altar")]
+position = Vector2(6200, 255)
+altar_id = "level5_altar_1"
+
+[node name="ExitDoor" parent="." unique_id=69514528 instance=ExtResource("13_door")]
+position = Vector2(6730, 444)
+next_scene = "res://levels/BossArena.tscn"

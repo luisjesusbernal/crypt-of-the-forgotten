@@ -1,0 +1,101 @@
+CRYPT OF THE FORGOTTEN - ALPHA TEST BUILD
+==========================================
+
+This folder is intentionally separate from the original Git working copy.
+It does NOT include the .git folder, so testing it cannot accidentally push changes to the original repository.
+
+IMPLEMENTED FOR THE ALPHA
+-------------------------
+1. Full scene flow:
+   Main Menu -> Intro -> Level 1 (main.tscn) -> Level 2 -> Level 3 -> Level 4 -> Level 5 -> Boss Arena -> Ending -> Main Menu
+
+2. Level 2 completed:
+   - Reuses Player, HUD, backgrounds, ground, platforms, torches, SurfaceSpikes and FireSpinners.
+   - Introduces Skeleton Mage.
+   - Includes a unique altar/checkpoint and exit door.
+
+3. Level 3 completed:
+   - Introduces Heavy Skeleton.
+   - Mixes normal Skeleton, Mage and Heavy.
+   - Includes reusable hazards, platforms, altar and exit door.
+
+4. Level 4 completed:
+   - Mixed enemy/hazard challenge.
+   - Normal Skeleton, Mage and Heavy appear together.
+
+5. Level 5 completed:
+   - Final gauntlet before the boss.
+   - Higher enemy/hazard density.
+   - Final altar before Boss Arena.
+
+6. Skeleton Mage:
+   - Blue-tinted version of the existing Skeleton visual.
+   - Keeps distance when possible.
+   - Fires magical projectiles at the Player.
+   - 3 HP.
+
+7. Heavy Skeleton:
+   - Larger, reddish Skeleton visual.
+   - 8 HP.
+   - Slower movement.
+   - Melee attack deals 2 damage.
+
+8. Guardian Boss:
+   - Large red/orange Skeleton visual reused for the Alpha.
+   - 30 HP and visible health bar.
+   - Melee attacks deal 2 damage.
+   - Ranged spread attack using enemy fireballs.
+   - Second phase below half health: faster movement, faster attacks, five-projectile spread.
+   - Death automatically loads the Ending scene.
+
+9. Ending scene:
+   - Uses an existing relic intro image.
+   - Displays an Alpha completion message.
+   - Return to Main Menu button.
+
+10. GameState:
+   - Added reset_run() helper.
+   - NEW GAME resets checkpoints, blessings and stat bonuses before starting a fresh run.
+
+11. Existing Level 1 was intentionally preserved.
+
+IMPORTANT ALPHA LIMITATIONS
+---------------------------
+- Mage, Heavy and Boss intentionally reuse Skeleton art with size/color changes. This is suitable for the Alpha but can be replaced later with unique assets.
+- Levels 2-5 reuse the existing crypt background and Level 1 music.
+- Levels 2-5 prioritize a complete playable route over final artistic level design.
+- Visual balancing and exact enemy/hazard positions may need small adjustments after the first real gameplay test.
+
+FILES ADDED
+-----------
+res://enemies/enemy_projectile.gd
+res://enemies/enemy_projectile.tscn
+res://enemies/skeleton_mage.gd
+res://enemies/skeleton_mage.tscn
+res://enemies/skeleton_heavy.gd
+res://enemies/skeleton_heavy.tscn
+res://enemies/guardian_boss.gd
+res://enemies/guardian_boss.tscn
+res://levels/Level03.tscn
+res://levels/Level04.tscn
+res://levels/Level05.tscn
+res://levels/BossArena.tscn
+res://menus/Ending.tscn
+res://menus/ending.gd
+
+FILES MODIFIED
+--------------
+res://levels/Level02.tscn
+res://autoload/GameState.gd
+res://menus/main_menu.gd
+
+STATIC VALIDATION PERFORMED
+---------------------------
+- All referenced res:// files exist.
+- All ExtResource/SubResource IDs referenced by TSCN files resolve locally.
+- New scene signal callbacks have matching script methods.
+- Explicit scene UIDs do not conflict.
+- GDScript files passed basic delimiter/function structural checks.
+- Level flow paths were checked from Level 2 through Ending.
+
+The environment used to prepare this copy does not include a runnable Godot editor, so the final physics/visual gameplay validation must be performed by opening this copy in Godot 4.7.2.

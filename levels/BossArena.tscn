@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://ground/ground_segment.tscn" id="3_ground"]
+[ext_resource type="PackedScene" path="res://death_zone.tscn" id="4_death"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/crypt_background.png" id="5_bg"]
+[ext_resource type="PackedScene" path="res://enemies/guardian_boss.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://decorations/Torch.tscn" id="7_torch"]
+[ext_resource type="PackedScene" path="res://assets/audio/LevelMusic.tscn" id="8_musicnode"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Level01.mp3" id="9_music"]
+
+[sub_resource type="RectangleShape2D" id="BoundaryShape"]
+size = Vector2(40, 648)
+
+[node name="BossArena" type="Node2D"]
+
+[node name="LevelMusic" parent="." instance=ExtResource("8_musicnode")]
+music = ExtResource("9_music")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(180, 450)
+
+[node name="HUD" parent="." instance=ExtResource("2_hud")]
+
+[node name="Background1" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(576, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="Background2" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+position = Vector2(1728, 324)
+scale = Vector2(0.689, 0.689)
+texture = ExtResource("5_bg")
+
+[node name="GroundSegment" parent="." instance=ExtResource("3_ground")]
+position = Vector2(576, 571)
+width = 1152.0
+
+[node name="DeathZone" parent="." instance=ExtResource("4_death")]
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(-20, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(1172, 324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("BoundaryShape")
+
+[node name="Torch1" parent="." instance=ExtResource("7_torch")]
+position = Vector2(311, 275)
+
+[node name="Torch2" parent="." instance=ExtResource("7_torch")]
+position = Vector2(960, 275)
+
+[node name="GuardianBoss" parent="." instance=ExtResource("6_boss")]
+position = Vector2(850, 450)

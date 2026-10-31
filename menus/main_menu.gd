@@ -8,6 +8,7 @@ func _ready() -> void:
 
 
 func _on_new_game_button_pressed() -> void:
+	GameState.reset_run()
 	get_tree().change_scene_to_file("res://menus/Intro.tscn")
 
 
