@@ -191,30 +191,37 @@ position = Vector2(6150, 486)
 
 [node name="FireSpinner1" parent="." unique_id=952433336 instance=ExtResource("10_spin")]
 position = Vector2(1050, 438)
+rotation_speed = 130.0
 rotation_speed = 175.0
 
 [node name="FireSpinner2" parent="." unique_id=996568127 instance=ExtResource("10_spin")]
 position = Vector2(1750, 250)
+rotation_speed = -140.0
 rotation_speed = -165.0
 
 [node name="FireSpinner3" parent="." unique_id=727272350 instance=ExtResource("10_spin")]
 position = Vector2(2600, 438)
+rotation_speed = 120.0
 rotation_speed = 170.0
 
 [node name="FireSpinner4" parent="." unique_id=775889350 instance=ExtResource("10_spin")]
 position = Vector2(3450, 250)
+rotation_speed = -150.0
 rotation_speed = -175.0
 
 [node name="FireSpinner5" parent="." unique_id=1386412602 instance=ExtResource("10_spin")]
 position = Vector2(4300, 438)
+rotation_speed = 135.0
 rotation_speed = 180.0
 
 [node name="FireSpinner6" parent="." unique_id=1686514256 instance=ExtResource("10_spin")]
 position = Vector2(5200, 250)
+rotation_speed = -145.0
 rotation_speed = -170.0
 
 [node name="FireSpinner7" parent="." unique_id=1848012314 instance=ExtResource("10_spin")]
 position = Vector2(6100, 438)
+rotation_speed = 125.0
 rotation_speed = 180.0
 
 [node name="SurfaceSpikes1" parent="." unique_id=1583899888 instance=ExtResource("11_spike")]

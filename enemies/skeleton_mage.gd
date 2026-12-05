@@ -5,7 +5,7 @@ const DETECTION_RANGE = 520.0
 const PREFERRED_RANGE = 260.0
 const TOO_CLOSE_RANGE = 150.0
 const ATTACK_COOLDOWN = 1.55
-const HURT_DURATION = 0.67
+const HURT_DURATION = 0.45
 const PROJECTILE_SCENE = preload("res://enemies/enemy_projectile.tscn")
 
 var health: int = 3
@@ -55,7 +55,7 @@ func die() -> void:
 	is_hurt = false
 	velocity = Vector2.ZERO
 	collision_shape.set_deferred("disabled", true)
-	damage_area.monitoring = false
+	damage_area.set_deferred("monitoring", false)
 	damage_area_collision.set_deferred("disabled", true)
 	skeleton_visual.play("death")
 
@@ -131,7 +131,7 @@ func _shoot_projectile() -> void:
 
 
 func _on_skeleton_visual_frame_changed() -> void:
-	if skeleton_visual == null:
+	if skeleton_visual == null or not is_instance_valid(player) or player.is_dead:
 		return
 	if skeleton_visual.animation == "attack" and skeleton_visual.frame == 1 and not has_fired:
 		has_fired = true

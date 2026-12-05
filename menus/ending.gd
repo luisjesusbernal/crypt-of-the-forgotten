@@ -2,6 +2,7 @@ extends Control
 
 
 func _ready() -> void:
+	MusicManager.play_music(preload("res://assets/audio/music/MainMenu.mp3"))
 	GameState.has_checkpoint = false
 	GameState.checkpoint_position = Vector2.ZERO
 	GameState.checkpoint_scene = ""

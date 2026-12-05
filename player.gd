@@ -12,6 +12,7 @@ const MANA_REGEN_RATE = 15.0
 const KNOCKBACK_FORCE = 450.0
 const KNOCKBACK_UP_FORCE = 220.0
 const HURT_DURATION = 0.5
+const DAMAGE_GRACE = 0.65
 const KNOCKBACK_DECELERATION = 900.0
 const ENEMY_SLIDE_SPEED = 240.0
 const ENEMY_SLIDE_DURATION = 0.18
@@ -40,6 +41,7 @@ var is_hurt = false
 var hurt_time_left = 0.0
 
 var is_dead = false
+var damage_grace_left: float = 0.0
 
 var enemy_slide_time_left = 0.0
 var enemy_slide_direction = 0.0
@@ -74,12 +76,17 @@ func _ready() -> void:
 	max_mana = 100.0 + GameState.max_mana_bonus
 	mana = max_mana
 
+	player_collision.shape = player_collision.shape.duplicate() as Shape2D
 	player_visual.play("idle")
+	var level_path: String = get_parent().scene_file_path
+	if level_path == "res://levels/BossArena.tscn":
+		$Camera2D.limit_right = 1152
 
-	if GameState.has_checkpoint and GameState.checkpoint_scene == get_tree().current_scene.scene_file_path:
+	if GameState.has_checkpoint and GameState.checkpoint_scene == level_path:
 		global_position = GameState.checkpoint_position
 	
 func _physics_process(delta: float) -> void:
+	damage_grace_left = maxf(0.0, damage_grace_left - delta)
 	# Gravedad.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -245,6 +252,8 @@ func _physics_process(delta: float) -> void:
 				enemy_slide_time_left = ENEMY_SLIDE_DURATION
 				
 func set_crouching(crouching: bool) -> void:
+	if is_crouching == crouching:
+		return
 	is_crouching = crouching
 
 	var rectangle := player_collision.shape as RectangleShape2D
@@ -264,7 +273,7 @@ func _on_attack_timer_timeout() -> void:
 	sword_collision.set_deferred("disabled", true)
 
 func _on_sword_hitbox_body_entered(body: Node2D) -> void:
-	if body == self:
+	if is_dead or not is_attacking or body == self:
 		return
 
 	if body.has_method("take_damage"):
@@ -279,9 +288,10 @@ func _on_player_visual_animation_finished() -> void:
 		var hud = get_node("../HUD")
 		hud.show_death_screen()
 
-func take_damage(amount: int, source_position: Vector2) -> void:
-	if is_dead:
+func take_damage(amount: int, source_position: Vector2, knockback_force: float = KNOCKBACK_FORCE) -> void:
+	if is_dead or damage_grace_left > 0.0:
 		return
+	damage_grace_left = DAMAGE_GRACE
 	health -= amount
 	health = max(health, 0)
 	
@@ -295,7 +305,7 @@ func take_damage(amount: int, source_position: Vector2) -> void:
 	if knockback_direction == 0:
 		knockback_direction = -facing_direction
 
-	velocity.x = knockback_direction * KNOCKBACK_FORCE
+	velocity.x = knockback_direction * knockback_force
 	velocity.y = -KNOCKBACK_UP_FORCE
 	
 	is_hurt = true
@@ -328,6 +338,11 @@ func die() -> void:
 	death_sfx.play()
 	
 	is_dead = true
+	health = 0
+	is_attacking = false
+	sword_collision.set_deferred("disabled", true)
+	attack_timer.stop()
+	slash_effect.visible = false
 	velocity = Vector2.ZERO
 
 	player_visual.modulate = Color.WHITE

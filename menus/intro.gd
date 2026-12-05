@@ -29,6 +29,7 @@ var slides: Array[Texture2D] = [
 func _ready() -> void:
 	slide.texture = slides[current_index]
 	slide.pivot_offset = slide.size / 2.0
+	slide.resized.connect(_update_slide_pivot)
 
 	fade.modulate.a = 1.0
 
@@ -142,3 +143,7 @@ func _start_game() -> void:
 		func():
 			get_tree().change_scene_to_file("res://main.tscn")
 	)
+
+
+func _update_slide_pivot() -> void:
+	slide.pivot_offset = slide.size / 2.0

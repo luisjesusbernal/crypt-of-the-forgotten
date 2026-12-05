@@ -58,6 +58,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "HAS MUERTO"
+horizontal_alignment = 1
 
 [node name="RetryButton" type="Button" parent="DeathScreen/DeathContent/DeathMenu" unique_id=2087930089]
 layout_mode = 2
@@ -65,7 +66,7 @@ text = "REINTENTAR"
 
 [node name="ExitButton" type="Button" parent="DeathScreen/DeathContent/DeathMenu" unique_id=1879840110]
 layout_mode = 2
-text = "SALIR"
+text = "VOLVER AL MENÚ"
 
 [node name="PauseScreen" type="ColorRect" parent="." unique_id=203174310]
 visible = false
@@ -91,6 +92,13 @@ layout_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "PAUSA"
+horizontal_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="PauseScreen/PauseContent/PauseMenu"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "A / D - Moverse\nSpace - Saltar / doble salto\nShift - Dash    S - Agacharse\nS + Space - Bajar de plataforma\nClic izquierdo - Espada    Clic derecho - Magia\nE - Interactuar    Esc - Continuar"
+horizontal_alignment = 1
 
 [node name="ResumeButton" type="Button" parent="PauseScreen/PauseContent/PauseMenu" unique_id=1013051039]
 layout_mode = 2
@@ -102,7 +110,7 @@ text = "REINICIAR NIVEL"
 
 [node name="ExitButton" type="Button" parent="PauseScreen/PauseContent/PauseMenu" unique_id=791736843]
 layout_mode = 2
-text = "SALIR"
+text = "VOLVER AL MENÚ"
 
 [connection signal="pressed" from="DeathScreen/DeathContent/DeathMenu/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="DeathScreen/DeathContent/DeathMenu/ExitButton" to="." method="_on_exit_button_pressed"]

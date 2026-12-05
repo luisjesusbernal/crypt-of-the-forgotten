@@ -6,7 +6,7 @@ extends Node2D
 @onready var rotator: Node2D = $Rotator
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	rotator.rotation += deg_to_rad(rotation_speed) * delta
 
 

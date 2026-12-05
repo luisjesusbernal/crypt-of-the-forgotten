@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://ckteb36gddktv" path="res://assets/audio/sfx/bones collapse.mp3" id="10_bwvbh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_we2th"]
-size = Vector2(42, 90)
+size = Vector2(60, 90)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lxrq4"]
 size = Vector2(60, 80)
@@ -180,10 +180,21 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_66w05")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"walk",
 "speed": 4.0
 }]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_bg"]
+bg_color = Color(0.09, 0.06, 0.1, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.64, 0.45, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_fill"]
+bg_color = Color(0.78, 0.13, 0.19, 1)
 
 [node name="GuardianBoss" type="CharacterBody2D" unique_id=868195546 groups=["enemy"]]
 scale = Vector2(1.7, 1.7)
@@ -210,13 +221,11 @@ one_shot = true
 
 [node name="SkeletonVisual" type="AnimatedSprite2D" parent="." unique_id=1414145780]
 modulate = Color(1, 0.48, 0.38, 1)
-position = Vector2(-4, -8)
+position = Vector2(0, -9)
 scale = Vector2(0.16, 0.16)
 sprite_frames = SubResource("SpriteFrames_i88kt")
-animation = &"death"
+animation = &"idle"
 autoplay = "idle"
-frame = 3
-frame_progress = 1.0
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=1100603219]
 stream = ExtResource("8_y671r")
@@ -232,20 +241,22 @@ volume_db = -4.0
 
 [node name="BossName" type="Label" parent="." unique_id=1678037253]
 offset_left = -55.0
-offset_top = -82.0
+offset_top = -106.0
 offset_right = 55.0
-offset_bottom = -62.0
+offset_bottom = -86.0
 text = "GUARDIAN"
 horizontal_alignment = 1
 
 [node name="BossHealthBar" type="ProgressBar" parent="." unique_id=1504018059]
 offset_left = -80.0
-offset_top = -60.0
+offset_top = -84.0
 offset_right = 80.0
-offset_bottom = -46.0
+offset_bottom = -74.0
 max_value = 30.0
 value = 30.0
 show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxFlat_boss_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_fill")
 
 [connection signal="animation_finished" from="SkeletonVisual" to="." method="_on_skeleton_visual_animation_finished"]
 [connection signal="frame_changed" from="SkeletonVisual" to="." method="_on_skeleton_visual_frame_changed"]

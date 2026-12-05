@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 const MOVE_SPEED = 55.0
 const DETECTION_RANGE = 330.0
-const ATTACK_RANGE = 92.0
+const ATTACK_RANGE = 100.0
 const ATTACK_COOLDOWN = 1.15
 const TURN_DELAY = 0.55
-const HURT_DURATION = 0.72
+const HURT_DURATION = 0.35
 
 var health: int = 8
 var is_attacking: bool = false
@@ -36,6 +36,9 @@ func take_damage(amount: int) -> void:
 		die()
 		return
 	hurt_sfx.play()
+	# Heavy attacks cannot be interrupted once committed.
+	if is_attacking:
+		return
 	is_attacking = false
 	has_dealt_damage = false
 	is_hurt = true
@@ -55,7 +58,7 @@ func die() -> void:
 	has_dealt_damage = false
 	velocity = Vector2.ZERO
 	collision_shape.set_deferred("disabled", true)
-	damage_area.monitoring = false
+	damage_area.set_deferred("monitoring", false)
 	damage_area_collision.set_deferred("disabled", true)
 	skeleton_visual.play("death")
 
@@ -133,7 +136,7 @@ func _on_skeleton_visual_animation_finished() -> void:
 
 
 func _on_skeleton_visual_frame_changed() -> void:
-	if skeleton_visual == null:
+	if skeleton_visual == null or not is_instance_valid(player) or player.is_dead:
 		return
 	if skeleton_visual.animation == "attack" and skeleton_visual.frame == 1 and not has_dealt_damage:
 		var distance_to_player = global_position.distance_to(player.global_position)

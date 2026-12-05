@@ -42,7 +42,7 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="EnemyProjectile" type="Area2D" unique_id=418692803]
+[node name="EnemyProjectile" type="Area2D" unique_id=418692803 groups=["enemy_projectile"]]
 script = ExtResource("1_olwj8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613546119]

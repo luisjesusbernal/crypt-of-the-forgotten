@@ -62,7 +62,7 @@ func die() -> void:
 
 	# Ya no puede interactuar.
 	collision_shape.set_deferred("disabled", true)
-	damage_area.monitoring = false
+	damage_area.set_deferred("monitoring", false)
 	damage_area_collision.set_deferred("disabled", true)
 
 	skeleton_visual.play("death")
@@ -164,7 +164,7 @@ func _on_skeleton_visual_animation_finished() -> void:
 
 
 func _on_skeleton_visual_frame_changed() -> void:
-	if skeleton_visual == null:
+	if skeleton_visual == null or not is_instance_valid(player) or player.is_dead:
 		return
 		
 	if skeleton_visual.animation == "attack" and skeleton_visual.frame == 1 and not has_dealt_damage:

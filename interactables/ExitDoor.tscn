@@ -45,7 +45,7 @@ animations = [{
 
 [node name="ExitDoor" type="Area2D" unique_id=1493001233]
 script = ExtResource("1_kyt3h")
-next_scene = "uid://dqpyppljtjfel"
+next_scene = "res://levels/Level02.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=874554482]
 shape = SubResource("RectangleShape2D_nmpfp")

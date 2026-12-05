@@ -16,12 +16,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if is_queued_for_deletion():
+		return
 	if body.is_in_group("enemy"):
 		return
 
 	if body.is_in_group("player"):
 		if body.has_method("take_damage"):
-			body.take_damage(damage, global_position)
+			body.take_damage(damage, global_position - direction.normalized() * 24.0)
 		queue_free()
 		return
 

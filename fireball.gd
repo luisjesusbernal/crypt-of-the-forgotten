@@ -24,6 +24,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if is_queued_for_deletion():
+		return
 	# Las bolas de fuego del jugador no afectan al propio jugador.
 	if body.is_in_group("player"):
 		return

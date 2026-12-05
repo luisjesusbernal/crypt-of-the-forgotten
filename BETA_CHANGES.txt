@@ -1,0 +1,45 @@
+CRYPT OF THE FORGOTTEN | BETA 0.9.0 - CANDIDATA A VALIDACION
+05/12/2026
+
+Copia independiente del ZIP recibido. Se conservaron los cinco niveles, la arena,
+el final, los sprites y los recursos de audio originales. No incluye .git ni .godot.
+
+CAMBIOS PRINCIPALES
+1. Guardian: los ataques ya no se cancelan al recibir daño; sigue perdiendo vida.
+   Golpe cercano anunciado por animación/color, daño en el cuarto frame,
+   knockback de 680 y alcance horizontal de 155 px. A distancia, abanico de
+   proyectiles; a media vida aumenta ritmo y número de proyectiles. El jefe
+   mantiene 30 HP. Se elimina proyectil restante al morir y se ajusta su barra.
+2. Jugador: breve gracia de daño de 0.65 s para evitar impactos simultáneos,
+   cancelación de ataque y HUD de 0 vidas al morir, ajuste de cámara en arena.
+3. Enemigos: bucle walk, alineación vertical de los cuatro frames (15 hojas),
+   ancho de collider ajustado a 44/54/60 en Mage/Heavy/Guardian (altura local
+   conservada en 90 px). Heavy conserva sus ataques una vez iniciados y Mage
+   se recupera más rápido. No se redibujaron sprites; el recorte horizontal
+   original puede conservar pequeñas imperfecciones.
+4. UX: guía temporal de controles en Level 1, guía permanente en pausa, títulos
+   de los seis escenarios, menú con feedback al pasar mouse/pulsar, salida de
+   pausa/muerte vuelve al menú. Pantalla final BETA COMPLETE, música de menú.
+5. Niveles: variaciones de velocidad y sentido de FireSpinners en niveles 3-5.
+   No se amplió el recorrido ni se añadieron sistemas grandes nuevos.
+6. Estabilidad: se previene daño repetido de un proyectil en el mismo frame,
+   acciones de altar/puerta cuando el jugador ha muerto, cambios de Area2D
+   diferidos al matar enemigos, shapes independientes de plataformas y suelo.
+   Referencias principales por rutas res://, no por cache de UIDs.
+7. Presentación: resolución lógica 1152x648 con aspecto fijo; posible banda
+   negra en monitores no 16:9. Icono propio reutilizando arte del Guardian.
+   Preset Windows x86_64 Release conserva .pck separado y no genera consola;
+   ruta de exportación sin asignar para elegir una carpeta nueva.
+
+VALIDACION REALIZADA
+Revisión estática de referencias de recursos, jerarquías de escenas, señales,
+regiones de atlas y continuidad entre niveles: 28 escenas, 22 scripts,
+216 referencias res://, 35 conexiones, 145 regiones de atlas; sin incidencias
+reportadas por esas comprobaciones. Esto NO es compilación de GDScript ni
+una prueba funcional del juego. No hay Godot ejecutable en el entorno y no
+se pudo descargarlo. Se requiere abrir en Godot y probar en Windows.
+
+PENDIENTES DE MASTER
+Balance fino y aceptación con usuarios reales; rendimiento medido en otros
+PC; repasar colisiones y sprites con pruebas de gameplay; pulido visual/sonoro
+adicional y exportación definitiva. No se garantiza una duración de 30 min.

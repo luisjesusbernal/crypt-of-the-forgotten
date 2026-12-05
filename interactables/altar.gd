@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if player_inside and Input.is_action_just_pressed("interact") and not upgrade_open:
-		if player != null and player.has_method("heal_full"):
+		if is_instance_valid(player) and not bool(player.get("is_dead")) and player.has_method("heal_full"):
 			player.heal_full()
 			altar_sfx.play()
 
@@ -58,7 +58,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 
 func _on_health_button_pressed() -> void:
-	if player == null or _blessing_already_chosen():
+	if not is_instance_valid(player) or bool(player.get("is_dead")) or _blessing_already_chosen():
 		return
 
 	GameState.max_health_bonus += 1
@@ -76,7 +76,7 @@ func _on_health_button_pressed() -> void:
 
 
 func _on_mana_button_pressed() -> void:
-	if player == null or _blessing_already_chosen():
+	if not is_instance_valid(player) or bool(player.get("is_dead")) or _blessing_already_chosen():
 		return
 
 	GameState.max_mana_bonus += 20.0

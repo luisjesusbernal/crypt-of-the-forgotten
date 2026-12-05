@@ -11,19 +11,19 @@ config_version=5
 [application]
 
 config/name="Crypt of the Forgotten"
-run/main_scene="uid://dafcbv6erwut3"
+config/version="0.9.0-beta"
+run/main_scene="res://menus/MainMenu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://assets/menu/game_icon.png"
 
 [autoload]
 
-GameState="*uid://87igtnef3ix5"
-MusicManager="*uid://bme4jd7kmnbto"
+GameState="*res://autoload/GameState.gd"
+MusicManager="*res://autoload/MusicManager.tscn"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [input]
 
@@ -39,7 +39,7 @@ move_right={
 }
 jump={
 "deadzone": 0.2,
-"events": [null, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":16,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":32,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 dash={

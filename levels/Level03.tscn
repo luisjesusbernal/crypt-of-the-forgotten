@@ -185,22 +185,27 @@ position = Vector2(6100, 496)
 
 [node name="FireSpinner1" parent="." instance=ExtResource("10_spin")]
 position = Vector2(1320, 435)
+rotation_speed = 100.0
 rotation_speed = 135.0
 
 [node name="FireSpinner2" parent="." instance=ExtResource("10_spin")]
 position = Vector2(2380, 260)
+rotation_speed = -115.0
 rotation_speed = -130.0
 
 [node name="FireSpinner3" parent="." instance=ExtResource("10_spin")]
 position = Vector2(3620, 435)
+rotation_speed = 125.0
 rotation_speed = 150.0
 
 [node name="FireSpinner4" parent="." instance=ExtResource("10_spin")]
 position = Vector2(5000, 435)
+rotation_speed = -110.0
 rotation_speed = -145.0
 
 [node name="FireSpinner5" parent="." instance=ExtResource("10_spin")]
 position = Vector2(6200, 300)
+rotation_speed = 130.0
 rotation_speed = 130.0
 
 [node name="SurfaceSpikes1" parent="." instance=ExtResource("11_spike")]

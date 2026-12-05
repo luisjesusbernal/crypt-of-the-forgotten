@@ -1,0 +1,27 @@
+CRYPT OF THE FORGOTTEN | CHECKLIST DE VALIDACION BETA
+
+1. Extraer este ZIP en una carpeta NUEVA. No sobreescribir el proyecto Git.
+2. Importar project.godot en el mismo Godot 4.7.2. Esperar importación.
+3. F5: probar menú, botones, intro con E y mantener E, llegada a Level 1.
+4. Level 1: ver ayuda de controles; probar A/D, doble salto, dash, S, S+Space,
+   espada y fireball. Esc: revisar controles, continuar y volver al menú.
+5. Activar altar y elegir bendición. Morir y reintentar; verificar HUD y mejora.
+   Probar pinchos, FireSpinner, puertas y cambio de escena.
+6. Abrir niveles 2 y 3 en editor y F6 si se desea prueba rápida: Mage dispara,
+   Heavy ataca, caminan en bucle; comprobar colisiones y alineación de pies.
+7. Abrir levels/BossArena.tscn y F6 para probar sin recorrer todos los niveles.
+   Acercarse y atacar sin parar: el Guardian debe iniciar y completar su golpe
+   aunque pierda vida, causar daño y separar al jugador. Alejarse y probar
+   proyectiles; verificar cambio de fase con media vida. Usar dash y magia.
+   F6 inicia normalmente con las mejoras de la sesión actual o sin mejoras;
+   la dificultad definitiva debe probarse también en recorrido normal con altares.
+8. Derrotar al jefe: muerte y pantalla BETA COMPLETE; volver al menú.
+9. F5 y partida completa, niveles 1-5, boss y final. Guardar capturas reales.
+10. Project > Export > Windows Desktop > Export Project. Elegir una carpeta
+    nueva fuera del proyecto, desmarcar Export With Debug. Probar EXE + PCK.
+    Si el icono personalizado produce un error de exportación, limpiar el campo
+    Application > Icon y volver a exportar. No usar el EXE viejo como Beta.
+11. Si aparece un error rojo, guardar captura y línea exacta; no modificar
+    el proyecto original hasta validar esta copia.
+
+Estado inicial de esta lista: pendiente de ejecución en Godot/Windows.

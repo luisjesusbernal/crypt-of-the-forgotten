@@ -24,7 +24,10 @@ func _update_platform() -> void:
 	# Cambiar ancho del collider.
 	if collision_shape != null and collision_shape.shape is RectangleShape2D:
 		var rectangle := collision_shape.shape as RectangleShape2D
-		rectangle.size.x = width
+		if not is_equal_approx(rectangle.size.x, width):
+			rectangle = rectangle.duplicate() as RectangleShape2D
+			rectangle.size.x = width
+			collision_shape.shape = rectangle
 
 	# Cambiar ancho de la textura repetida.
 	if platform_sprite != null:
